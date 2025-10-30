@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soal Latihan Peramalan (Forecasting)</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Mengatur font default ke Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style kustom untuk spoiler/accordion */
+        .discussion-content {
+            display: none;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            max-height: 0;
+        }
+        .discussion-content.show {
+            display: block;
+            max-height: 1000px; /* Atur ketinggian maksimum yang cukup */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="container mx-auto p-4 sm:p-8 max-w-4xl">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">Soal Latihan Peramalan (Forecasting)</h1>
+            <p class="text-lg text-gray-600 mt-2">Materi Informatika Fase F Lanjut (Level C3-C4)</p>
+        </header>
+
+        <div class="space-y-6">
+
+            <!-- Soal 1 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 1 <span class="text-sm font-medium text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">C3 - Aplikasi</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Seorang manajer ritel menggunakan data penjualan mingguan selama 10 minggu terakhir untuk memprediksi kebutuhan stok di minggu ke-11. Data tersebut menunjukkan tren kenaikan yang signifikan. Metode peramalan yang paling tepat dan sederhana yang dapat ia terapkan untuk mengakomodasi tren ini adalah:
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Simple Average (Rata-rata Sederhana)</p>
+                    <p>B. Simple Moving Average (Rata-rata Bergerak Sederhana)</p>
+                    <p>C. Weighted Moving Average (Rata-rata Bergerak Tertimbang)</p>
+                    <p>D. Exponential Smoothing (Penghalusan Eksponensial)</p>
+                    <p>E. Naive Method (Metode Naif)</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-1', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-1" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: C. Weighted Moving Average (Rata-rata Bergerak Tertimbang)</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>A. Simple Average:</strong> Kurang tepat. Metode ini tidak sensitif terhadap tren kenaikan yang baru terjadi karena merata-ratakan semua data historis.</p>
+                        <p><strong>B. Simple Moving Average:</strong> Kurang tepat. Meskipun lebih baik dari Simple Average, metode ini memberi bobot yang sama pada semua data dalam rentangnya dan kurang efektif menangkap tren yang jelas.</p>
+                        <p><strong>C. Weighted Moving Average:</strong> Tepat. Metode ini memungkinkan pemberian bobot yang lebih besar pada data periode terbaru (yang mencerminkan tren kenaikan) dan bobot lebih kecil pada data lama.</p>
+                        <p><strong>D. Exponential Smoothing:</strong> Tepat, namun kurang sederhana. Metode ini sangat baik untuk tren (terutama *Holt's method*), tetapi WMA lebih sederhana untuk diaplikasikan dalam konteks ini.</p>
+                        <p><strong>E. Naive Method:</strong> Tidak tepat. Metode ini mengabaikan seluruh pola 10 minggu dan hanya menggunakan data terakhir.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Soal 2 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 2 <span class="text-sm font-medium text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full">C4 - Analisis</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Sebuah perusahaan menggunakan peramalan deret waktu. Hasil peramalan selama 5 bulan terakhir dibandingkan dengan permintaan aktual, menghasilkan nilai <i>Mean Absolute Deviation</i> (MAD) sebesar 50 unit dan <i>Mean Squared Error</i> (MSE) sebesar 3.000 unit².
+                    <br><br>
+                    Jika perusahaan menguji model lain yang menghasilkan MAD = 40 unit dan MSE = 4.500 unit², manakah analisis yang paling akurat mengenai model baru tersebut?
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Model baru lebih akurat karena nilai MAD-nya lebih kecil.</p>
+                    <p>B. Model baru kurang akurat karena nilai MSE-nya lebih besar, mengindikasikan adanya <i>outlier</i> yang lebih besar.</p>
+                    <p>C. Model baru sama akuratnya, karena MAD dan MSE menunjukkan tingkat kesalahan yang serupa.</p>
+                    <p>D. Model baru lebih baik karena kedua indikator kesalahan (MAD dan MSE) mengalami perbaikan.</p>
+                    <p>E. Model baru lebih akurat, tetapi cenderung meremehkan (underestimate) permintaan.</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-2', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-2" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: B. Model baru kurang akurat karena nilai MSE-nya lebih besar, mengindikasikan adanya <i>outlier</i> yang lebih besar.</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>A. Model baru lebih akurat karena nilai MAD-nya lebih kecil:</strong> Tidak lengkap. MAD (50 $\rightarrow$ 40) memang turun, menunjukkan rata-rata kesalahan absolut membaik. Namun, ini tidak menjelaskan keseluruhan cerita karena MSE meningkat.</p>
+                        <p><strong>B. Model baru kurang akurat karena nilai MSE-nya lebih besar...:</strong> Tepat. MSE memberikan bobot yang jauh lebih besar pada kesalahan besar (karena dikuadratkan). Peningkatan MSE (3.000 $\rightarrow$ 4.500) meskipun MAD turun, sangat menyarankan bahwa model baru memiliki beberapa kesalahan peramalan yang sangat besar (<i>outlier</i>) yang lebih parah dari model lama.</p>
+                        <p><strong>C. Model baru sama akuratnya...:</strong> Tidak tepat. Nilai MAD dan MSE berbeda secara signifikan.</p>
+                        <p><strong>D. Model baru lebih baik karena kedua indikator...:</strong> Tidak tepat. Hanya MAD yang membaik; MSE memburuk.</p>
+                        <p><strong>E. Model baru lebih akurat, tetapi cenderung meremehkan...:</strong> Tidak tepat. MAD dan MSE mengukur <i>besaran</i> kesalahan, bukan <i>arah</i> kesalahan (bias). Untuk itu diperlukan <i>Mean Error</i> (ME) atau <i>Tracking Signal</i>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soal 3 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 3 <span class="text-sm font-medium text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">C3 - Aplikasi</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Untuk peramalan permintaan suatu produk yang sangat dipengaruhi oleh periode liburan nasional (musiman), metode peramalan deret waktu yang paling <i>tidak</i> sesuai untuk digunakan secara mandiri adalah:
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Dekomposisi Musiman (Seasonal Decomposition)</p>
+                    <p>B. Exponential Smoothing dengan Komponen Musiman (e.g., Winter's Method)</p>
+                    <p>C. Analisis Regresi dengan Variabel <i>Dummy</i> Musiman</p>
+                    <p>D. Simple Moving Average (Rata-rata Bergerak Sederhana)</p>
+                    <p>E. Box-Jenkins (ARIMA/SARIMA)</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-3', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-3" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: D. Simple Moving Average (Rata-rata Bergerak Sederhana)</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>A, B, C, E:</strong> Semua metode ini (Dekomposisi, Winter's Method, Regresi Dummy, SARIMA) secara eksplisit dirancang atau dapat dimodifikasi untuk menangani pola musiman (seasonal).</p>
+                        <p><strong>D. Simple Moving Average:</strong> Paling tidak sesuai. SMA hanya menghitung rata-rata nilai terakhir dan sangat buruk dalam mengidentifikasi atau memprediksi pola musiman yang berulang. Hasilnya akan selalu "tertinggal" dari puncak dan lembah musiman.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soal 4 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 4 <span class="text-sm font-medium text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full">C4 - Analisis</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Metode peramalan yang melibatkan penggunaan model statistik di mana variabel yang diramalkan (variabel dependen) dipengaruhi oleh satu atau lebih variabel independen yang diasumsikan memiliki hubungan sebab-akibat (kausal) dikenal sebagai:
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Metode Kualitatif (Qualitative Methods)</p>
+                    <p>B. Metode Deret Waktu (Time Series Methods)</p>
+                    <p>C. Metode Heuristik (Heuristic Methods)</p>
+                    <p>D. Metode Asosiatif/Kausal (Associative/Causal Methods)</p>
+                    <p>E. Metode Subjektif (Subjective Methods)</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-4', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-4" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: D. Metode Asosiatif/Kausal (Associative/Causal Methods)</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>A & E. Kualitatif/Subjektif:</strong> Berdasarkan opini dan intuisi, bukan model statistik hubungan sebab-akibat.</p>
+                        <p><strong>B. Deret Waktu:</strong> Menggunakan nilai masa lalu dari variabel yang sama untuk memprediksi nilai masa depan (misal: $\text{Penjualan}_\text{t} = f(\text{Penjualan}_\text{t-1})$). Tidak melibatkan variabel independen.</p>
+                        <p><strong>C. Heuristik:</strong> Merujuk pada pendekatan praktis berbasis aturan cepat, bukan kategori utama peramalan.</p>
+                        <p><strong>D. Asosiatif/Kausal:</strong> Tepat. Metode ini (seperti Analisis Regresi) memodelkan hubungan $Y = f(X_1, X_2, \dots)$, di mana $Y$ (dependen) diramalkan berdasarkan $X$ (independen/kausal).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soal 5 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 5 <span class="text-sm font-medium text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">C3 - Aplikasi</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Perusahaan A meramalkan permintaan produk menggunakan <i>Simple Exponential Smoothing</i> dengan konstanta penghalusan ($\alpha$) sebesar 0,2. Perusahaan B meramalkan produk yang sama menggunakan metode yang sama, tetapi dengan $\alpha$ sebesar 0,8.
+                    <br><br>
+                    Manakah interpretasi yang benar mengenai perbedaan peramalan kedua perusahaan tersebut?
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Peramalan Perusahaan A akan lebih responsif terhadap perubahan data aktual terbaru.</p>
+                    <p>B. Peramalan Perusahaan B akan menghasilkan kurva yang lebih mulus (smooth) dan stabil.</p>
+                    <p>C. Peramalan Perusahaan A lebih cocok untuk data dengan tren atau perubahan yang cepat.</p>
+                    <p>D. Peramalan Perusahaan B akan memberikan bobot yang lebih besar pada peramalan periode sebelumnya daripada data aktual terbaru.</p>
+                    <p>E. Peramalan Perusahaan B akan memberikan bobot yang lebih besar pada data aktual terbaru daripada peramalan periode sebelumnya.</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-5', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-5" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: E. Peramalan Perusahaan B akan memberikan bobot yang lebih besar pada data aktual terbaru daripada peramalan periode sebelumnya.</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>Konsep:</strong> Rumus Exponential Smoothing: $F_{t} = \alpha A_{t-1} + (1-\alpha) F_{t-1}$. Nilai $\alpha$ adalah bobot untuk data aktual terbaru ($A_{t-1}$).</p>
+                        <p><strong>A. Peramalan A ($\alpha=0,2$) akan lebih responsif:</strong> Tidak tepat. $\alpha$ kecil (0,2) berarti bobot pada data lama (peramalan sebelumnya) lebih besar (0,8), sehingga kurang responsif.</p>
+                        <p><strong>B. Peramalan B ($\alpha=0,8$) akan lebih mulus:</strong> Tidak tepat. $\alpha$ besar (0,8) berarti peramalan sangat responsif terhadap data terbaru, sehingga kurang mulus/lebih bergejolak.</p>
+                        <p><strong>C. Peramalan A ($\alpha=0,2$) lebih cocok untuk tren:</strong> Tidak tepat. $\alpha$ kecil cocok untuk data stabil.</p>
+                        <p><strong>D. Peramalan B ($\alpha=0,8$) memberi bobot lebih besar pada peramalan sebelumnya:</strong> Tidak tepat. Bobot peramalan sebelumnya adalah $(1-\alpha) = 1-0,8 = 0,2$, yang lebih kecil.</p>
+                        <p><strong>E. Peramalan B ($\alpha=0,8$) memberi bobot lebih besar pada data aktual terbaru:</strong> Tepat. Perusahaan B memberi bobot $\alpha=0,8$ pada data aktual terbaru ($A_{t-1}$) dan hanya $(1-\alpha)=0,2$ pada peramalan sebelumnya ($F_{t-1}$).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soal 6 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 6 <span class="text-sm font-medium text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full">C4 - Analisis</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Dalam konteks peramalan deret waktu, apa perbedaan mendasar antara pola <strong>Siklus (Cyclical)</strong> dan pola <strong>Musiman (Seasonal)</strong>?
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Pola Siklus terjadi dalam periode waktu yang pendek (harian/mingguan), sedangkan pola Musiman terjadi dalam periode waktu yang sangat panjang (dekade).</p>
+                    <p>B. Pola Musiman adalah fluktuasi yang teratur dan berulang dalam periode waktu tetap (kurang dari setahun), sedangkan Siklus adalah gelombang naik-turun yang durasinya tidak teratur (lebih dari setahun).</p>
+                    <p>C. Pola Siklus disebabkan oleh faktor internal perusahaan (misalnya promosi), sedangkan pola Musiman disebabkan oleh faktor eksternal (misalnya cuaca).</p>
+                    <p>D. Pola Musiman dapat diprediksi dengan metode Moving Average, sedangkan Pola Siklus memerlukan Analisis Regresi.</p>
+                    <p>E. Pola Siklus berhubungan dengan tren pertumbuhan jangka panjang, sementara pola Musiman berhubungan dengan kesalahan peramalan.</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-6', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-6" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: B. Pola Musiman adalah fluktuasi yang teratur dan berulang dalam periode waktu tetap (kurang dari setahun), sedangkan Siklus adalah gelombang naik-turun yang durasinya tidak teratur (lebih dari setahun).</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>A. Pola Siklus terjadi dalam periode waktu yang pendek:</strong> Tidak tepat. Ini kebalikannya. Musiman periodenya tetap (harian, mingguan, bulanan); Siklus periodenya panjang dan tidak tetap (tahunan, misal 2-10 tahun).</p>
+                        <p><strong>B. Pola Musiman... periode tetap (kurang dari setahun), Siklus... durasi tidak teratur (lebih dari setahun):</strong> Tepat. Ini adalah definisi standar dalam peramalan. Musiman = kalender/cuaca (penjualan es krim di musim panas). Siklus = kondisi makroekonomi (resesi/ekspansi).</p>
+                        <p><strong>C. Pola Siklus disebabkan oleh faktor internal:</strong> Tidak tepat. Siklus biasanya terkait faktor eksternal (ekonomi), sementara Musiman bisa keduanya.</p>
+                        <p><strong>D. Pola Musiman dapat diprediksi dengan Moving Average:</strong> Tidak tepat. Moving Average sangat buruk untuk memprediksi Musiman.</p>
+                        <p><strong>E. Pola Siklus berhubungan dengan tren:</strong> Tidak tepat. Pola Siklus adalah gelombang <i>di sekitar</i> Tren. Pola Musiman bukan kesalahan peramalan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soal 7 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 7 <span class="text-sm font-medium text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full">C4 - Analisis</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Metode peramalan kualitatif Delphi melibatkan beberapa putaran (ronde) pengumpulan opini ahli. Alasan utama mengapa metode Delphi mengharuskan para ahli <strong>tetap anonim</strong> dan <strong>tidak bertemu</strong> secara fisik adalah:
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Untuk memastikan bahwa data yang dikumpulkan bersifat kuantitatif.</p>
+                    <p>B. Untuk mempercepat proses peramalan dan mengurangi biaya perjalanan.</p>
+                    <p>C. Untuk menghilangkan bias dan pengaruh dominasi suara dari satu atau beberapa ahli yang lebih vokal atau senior.</p>
+                    <p>D. Untuk memastikan bahwa peramalan didasarkan pada data historis, bukan opini.</p>
+                    <p>E. Untuk membuat peramalan tersebut memenuhi asumsi linearitas regresi.</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-7', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-7" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: C. Untuk menghilangkan bias dan pengaruh dominasi suara dari satu atau beberapa ahli yang lebih vokal atau senior.</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>A. Memastikan data kuantitatif:</strong> Tidak tepat. Delphi adalah metode kualitatif.</p>
+                        <p><strong>B. Mempercepat proses:</strong> Tidak tepat. Delphi justru cenderung lambat karena multi-putaran. Anonimitas bukan untuk efisiensi, tapi kualitas.</p>
+                        <p><strong>C. Menghilangkan bias dan dominasi suara:</strong> Tepat. Anonimitas adalah inti dari Delphi untuk mencegah <i>groupthink</i>, di mana opini satu ahli (misal yang paling senior) mendominasi diskusi dan membungkam opini lain. Dengan anonimitas, semua opini dinilai setara.</p>
+                        <p><strong>D. Berdasarkan data historis:</strong> Tidak tepat. Delphi adalah murni berbasis opini, seringkali digunakan justru karena data historis tidak ada.</p>
+                        <p><strong>E. Memenuhi asumsi regresi:</strong> Tidak tepat. Delphi (kualitatif) tidak berhubungan dengan Regresi (kuantitatif).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soal 8 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 8 <span class="text-sm font-medium text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">C3 - Aplikasi</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Seorang analis menggunakan metode <i>Holt's Exponential Smoothing</i> untuk meramalkan permintaan, yang secara eksplisit memasukkan dua konstanta penghalusan: $\alpha$ (untuk level) dan $\beta$ (untuk tren). Jika analis yakin bahwa tren jangka panjang telah stabil, tetapi fluktuasi level (rata-rata) permintaan masih cukup besar, pengaturan konstanta yang paling logis adalah:
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. $\alpha$ rendah, $\beta$ rendah</p>
+                    <p>B. $\alpha$ tinggi, $\beta$ tinggi</p>
+                    <p>C. $\alpha$ rendah, $\beta$ tinggi</p>
+                    <p>D. $\alpha$ tinggi, $\beta$ rendah</p>
+                    <p>E. $\alpha$ = $\beta$ = $0,5$</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-8', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-8" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: D. $\alpha$ tinggi, $\beta$ rendah</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>Konsep:</strong> Dalam <i>Holt's Method</i>: $\alpha$ mengontrol responsivitas terhadap perubahan <i>level</i> (rata-rata). $\beta$ mengontrol responsivitas terhadap perubahan <i>tren</i>.</p>
+                        <p><strong>Analisis Situasi:</strong>
+                            <li><strong>Tren stabil:</strong> Berarti kita tidak ingin estimasi tren berubah-ubah. Kita ingin trennya mulus dan stabil. Ini membutuhkan $\beta$ (beta) <strong>rendah</strong>.</li>
+                            <li><strong>Fluktuasi level besar:</strong> Berarti rata-rata permintaan naik-turun dengan cepat. Kita ingin model segera menangkap fluktuasi ini. Ini membutuhkan $\alpha$ (alpha) <strong>tinggi</strong>.</li>
+                        </p>
+                        <p><strong>D. $\alpha$ tinggi, $\beta$ rendah:</strong> Tepat. $\alpha$ tinggi agar responsif terhadap fluktuasi level, $\beta$ rendah agar estimasi tren tetap stabil.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soal 9 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 9 <span class="text-sm font-medium text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full">C4 - Analisis</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Dalam peramalan deret waktu, setelah menghitung kesalahan peramalan (error), seorang manajer menghitung <i>Tracking Signal</i> (TS). Nilai TS berada di luar batas kendali (control limits) yang ditetapkan ($+4$ hingga $-4$).
+                    <br><br>
+                    Implikasi paling penting dari nilai <i>Tracking Signal</i> yang berada di luar batas kendali adalah:
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Model peramalan yang digunakan bersifat kuantitatif.</p>
+                    <p>B. Peramalan yang dihasilkan memiliki <i>Mean Absolute Deviation</i> (MAD) yang kecil.</p>
+                    <p>C. Terjadi Bias yang sistematis dalam peramalan (model secara konsisten under-estimate atau over-estimate).</p>
+                    <p>D. Jumlah data yang digunakan dalam peramalan terlalu sedikit.</p>
+                    <p>E. Peramalan mengalami kesalahan acak (<i>random error</i>) yang tidak dapat dihindari.</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-9', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-9" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: C. Terjadi Bias yang sistematis dalam peramalan (model secara konsisten under-estimate atau over-estimate).</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>Konsep:</strong> <i>Tracking Signal</i> (TS) = RSFE / MAD. RSFE adalah <i>Running Sum of Forecast Errors</i> (jumlah kumulatif kesalahan). TS mengukur <i>bias</i> (arah kesalahan).</p>
+                        <p><strong>A. Model bersifat kuantitatif:</strong> Benar, tapi bukan implikasi utamanya.</p>
+                        <p><strong>B. MAD yang kecil:</strong> Tidak tepat. TS tinggi/rendah menunjukkan RSFE (pembilang) yang besar relatif terhadap MAD (penyebut).</p>
+                        <p><strong>C. Terjadi Bias yang sistematis:</strong> Tepat. TS yang keluar batas berarti RSFE telah terakumulasi menjadi sangat besar (positif atau negatif). Ini menunjukkan model secara konsisten salah arah (misalnya, selalu meramalkan terlalu rendah, membuat RSFE terus positif dan membesar). Model harus dievaluasi ulang.</p>
+                        <p><strong>D. Data terlalu sedikit:</strong> Tidak dapat disimpulkan dari TS.</p>
+                        <p><strong>E. Kesalahan acak:</strong> Tidak tepat. Kesalahan acak (random) harusnya saling meniadakan (positif dan negatif seimbang), sehingga RSFE tetap mendekati nol. TS yang tinggi/rendah menunjukkan kesalahan <i>sistematis</i>, bukan acak.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soal 10 -->
+            <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">
+                    Soal 10 <span class="text-sm font-medium text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full">C3 - Aplikasi</span>
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Jika Anda meramalkan penjualan bulanan sebuah produk yang baru diluncurkan (belum ada data historis), metode peramalan yang paling tepat untuk digunakan adalah:
+                </p>
+                <div class="space-y-2 text-gray-700">
+                    <p>A. Metode Regresi Linear Sederhana</p>
+                    <p>B. Metode Box-Jenkins (ARIMA)</p>
+                    <p>C. Metode Exponential Smoothing</p>
+                    <p>D. Metode Deret Waktu Dekomposisi</p>
+                    <p>E. Metode Kualitatif (e.g., <i>Jury of Executive Opinion</i>)</p>
+                </div>
+                <button onclick="toggleDiscussion('discussion-10', this)" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                    Tampilkan Pembahasan
+                </button>
+                <div id="discussion-10" class="discussion-content mt-4 pt-4 border-t border-gray-200">
+                    <h3 class="font-semibold text-gray-800">Jawaban dan Pembahasan:</h3>
+                    <p class="mt-2 p-3 bg-green-100 border border-green-300 text-green-800 rounded-md">
+                        <strong>Jawaban yang Tepat: E. Metode Kualitatif (e.g., <i>Jury of Executive Opinion</i>)</strong>
+                    </p>
+                    <div class="mt-3 space-y-2 text-sm text-gray-700">
+                        <p><strong>A, B, C, D:</strong> Semua metode ini (Regresi, ARIMA, Smoothing, Dekomposisi) adalah metode kuantitatif yang mutlak memerlukan <strong>data historis</strong> untuk membuat model dan peramalan.</p>
+                        <p><strong>E. Metode Kualitatif:</strong> Tepat. Karena produk baru diluncurkan, <strong>tidak ada data historis</strong>. Oleh karena itu, satu-satunya pilihan yang layak adalah menggunakan metode kualitatif yang mengandalkan penilaian, pengalaman, dan intuisi dari para ahli atau eksekutif (seperti <i>Jury of Executive Opinion</i> atau Metode Delphi).</p>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- Akhir space-y-6 -->
+
+        <footer class="text-center mt-10 text-gray-500 text-sm">
+            &copy; 2025 Latihan Soal Informatika. Dibuat untuk tujuan pendidikan.
+        </footer>
+    </div>
+
+    <!-- JavaScript untuk Toggle Pembahasan -->
+    <script>
+        function toggleDiscussion(id, button) {
+            const content = document.getElementById(id);
+            const isShown = content.classList.toggle('show');
+            
+            if (isShown) {
+                // Set max-height agar transisi CSS berfungsi
+                content.style.maxHeight = content.scrollHeight + 'px';
+                button.textContent = 'Sembunyikan Pembahasan';
+                button.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                button.classList.add('bg-gray-500', 'hover:bg-gray-600');
+            } else {
+                content.style.maxHeight = '0px';
+                button.textContent = 'Tampilkan Pembahasan';
+                button.classList.remove('bg-gray-500', 'hover:bg-gray-600');
+                button.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+            }
+        }
+    </script>
+
+</body>
+</html>
